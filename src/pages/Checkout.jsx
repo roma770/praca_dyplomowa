@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Minus, Plus, Trash2, ShoppingBag, Truck } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { checkoutSchema, todayISO } from '../lib/checkoutSchema';
-import { calcTotals } from '../lib/pricing';
+import { calcTotals, getPromoQuote } from '../lib/pricing';
 import { resolveProductImage } from '../lib/productImage';
 import { isOrderApiEnabled, submitOrder } from '../lib/orderApi';
 import { useAuthStore } from '../store/useAuthStore';
@@ -83,6 +83,9 @@ export const Checkout = () => {
   const accountToken = useAuthStore((s) => s.token);
   const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromoCode, setAppliedPromoCode] = useState('');
+  const [promoMessage, setPromoMessage] = useState(null);
 
   const {
     register,
@@ -108,10 +111,28 @@ export const Checkout = () => {
   const zoneId = useWatch({ control, name: 'zone' });
   const cardDesignId = useWatch({ control, name: 'cardDesign' });
   const cardText = useWatch({ control, name: 'cardText' }) || '';
-  const totals = calcTotals(cart, addedEvent, zoneId);
+  const totals = calcTotals(cart, addedEvent, zoneId, appliedPromoCode);
+  const promoQuote = appliedPromoCode ? getPromoQuote(appliedPromoCode, totals.subtotal) : null;
+
+  const applyPromo = () => {
+    const subtotal = calcTotals(cart, addedEvent, zoneId).subtotal;
+    const quote = getPromoQuote(promoInput, subtotal);
+    if (!quote.valid) {
+      setAppliedPromoCode('');
+      setPromoMessage({ type: 'error', text: quote.error });
+      return;
+    }
+    setPromoInput(quote.code);
+    setAppliedPromoCode(quote.code);
+    setPromoMessage({ type: 'success', text: `${quote.label}. Oszczędzasz ${quote.discount} zł.` });
+  };
 
   const onSubmit = async (data) => {
     setSubmitError('');
+    if (appliedPromoCode && !promoQuote?.valid) {
+      setPromoMessage({ type: 'error', text: promoQuote?.error || 'Kod promocyjny nie jest już dostępny dla tego zamówienia.' });
+      return;
+    }
     setIsSubmitting(true);
     const zone = delivery.zones.find((z) => z.id === data.zone);
     const orderDetails = {
@@ -127,6 +148,7 @@ export const Checkout = () => {
       },
       items: cart,
       event: addedEvent,
+      promoCode: appliedPromoCode,
       totals,
     };
 
@@ -285,6 +307,32 @@ export const Checkout = () => {
         {/* Правая колонка: итог */}
         <aside className="bg-white rounded-2xl border border-gray-100 p-6 lg:sticky lg:top-24">
           <h2 className="text-lg font-bold text-gray-800 mb-4">Podsumowanie</h2>
+          <section className="mb-5 rounded-xl bg-slate-50 p-4">
+            <label htmlFor="promo-code" className="block text-sm font-semibold text-gray-800">Kod promocyjny</label>
+            <div className="mt-2 flex gap-2">
+              <input
+                id="promo-code"
+                value={promoInput}
+                onChange={(event) => {
+                  setPromoInput(event.target.value);
+                  if (appliedPromoCode) setAppliedPromoCode('');
+                  setPromoMessage(null);
+                }}
+                onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); applyPromo(); } }}
+                placeholder="np. BLOOM10"
+                maxLength={40}
+                className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm uppercase outline-none focus:border-rose-400"
+              />
+              {appliedPromoCode ? (
+                <button type="button" onClick={() => { setAppliedPromoCode(''); setPromoMessage({ type: 'info', text: 'Kod został usunięty.' }); }} className="rounded-lg border border-gray-200 px-3 text-sm font-semibold text-gray-600 hover:bg-white">Usuń</button>
+              ) : (
+                <button type="button" onClick={applyPromo} className="rounded-lg bg-gray-900 px-3 text-sm font-semibold text-white hover:bg-gray-800">Zastosuj</button>
+              )}
+            </div>
+            {appliedPromoCode && !promoQuote?.valid && <p role="alert" className="mt-2 text-xs text-red-600">{promoQuote?.error}</p>}
+            {promoMessage && !(appliedPromoCode && !promoQuote?.valid) && <p role="status" className={`mt-2 text-xs ${promoMessage.type === 'error' ? 'text-red-600' : promoMessage.type === 'success' ? 'text-emerald-700' : 'text-gray-500'}`}>{promoMessage.text}</p>}
+            <p className="mt-2 text-[11px] leading-4 text-gray-500">Dostępne kody: BLOOM10 od 150 zł i JOY20 od 250 zł.</p>
+          </section>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
               <dt className="text-gray-500">Produkty</dt>
@@ -296,6 +344,7 @@ export const Checkout = () => {
                 <dd>{totals.eventTotal} zł</dd>
               </div>
             )}
+            {totals.discount > 0 && <div className="flex justify-between font-semibold text-emerald-700"><dt>Rabat ({totals.promoCode})</dt><dd>−{totals.discount} zł</dd></div>}
             <div className="flex justify-between">
               <dt className="text-gray-500">Dostawa</dt>
               <dd>

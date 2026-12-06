@@ -55,6 +55,18 @@ export const fetchMyOrders = async (token) => {
   return orders;
 };
 
+export const fetchAccountFavorites = async (token) => {
+  const { productIds } = await request('/account/favorites', { token });
+  return productIds;
+};
+
+export const replaceAccountFavorites = (token, productIds) =>
+  request('/account/favorites', {
+    method: 'PUT',
+    token,
+    body: JSON.stringify({ productIds }),
+  });
+
 export const fetchAdminProducts = async (token) => {
   const { products } = await request('/admin/products', { token });
   return products;
@@ -67,6 +79,15 @@ export const createProduct = async (token, product) => {
     body: JSON.stringify(product),
   });
   return savedProduct;
+};
+
+export const uploadProductImage = async (token, dataUrl) => {
+  const { image } = await request('/admin/uploads/product-image', {
+    method: 'POST',
+    token,
+    body: JSON.stringify({ dataUrl }),
+  });
+  return image;
 };
 
 export const updateProduct = async (token, productId, product) => {

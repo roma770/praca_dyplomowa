@@ -28,7 +28,7 @@ export const Header = () => {
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-4">
         <Link to="/" onClick={closeMenu} className="flex min-w-0 shrink items-center gap-1.5 text-rose-500 sm:gap-2">
           <Flower2 size={25} className="shrink-0 sm:h-7 sm:w-7" />
-          <span className="whitespace-nowrap text-base font-bold sm:text-xl">Bloom & Joy</span>
+          <span className="whitespace-nowrap text-sm font-bold sm:text-xl">Flowers for u</span>
         </Link>
 
         <nav className="hidden items-center gap-4 xl:flex">

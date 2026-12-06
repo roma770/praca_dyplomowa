@@ -30,7 +30,7 @@ export const Contact = () => {
   return (
     <div className="bg-slate-50">
       <section className="bg-gray-900 px-4 py-14 text-center text-white md:py-20">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-rose-300">Bloom & Joy</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-rose-300">Flowers for u</p>
         <h1 className="mt-3 text-4xl font-extrabold md:text-5xl">Porozmawiajmy</h1>
         <p className="mx-auto mt-4 max-w-xl leading-7 text-gray-300">Masz pytanie o bukiet, dostawę albo zamówienie? Napisz do nas, a wrócimy z odpowiedzią.</p>
       </section>

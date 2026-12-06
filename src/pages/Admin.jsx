@@ -120,6 +120,7 @@ const OrderCard = ({ order, onStatusChange, saving }) => (
             </li>
           )}
         </ul>
+        {order.totals.discount > 0 && <div className="mt-4 flex justify-between border-t border-gray-100 pt-3 text-sm font-semibold text-emerald-700"><span>Rabat ({order.totals.promoCode})</span><span>−{order.totals.discount} zł</span></div>}
         <div className="mt-4 flex justify-between border-t border-gray-100 pt-3 font-bold text-gray-800">
           <span>Razem</span>
           <span className="text-rose-600">{order.totals.total} zł</span>

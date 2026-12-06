@@ -1,0 +1,20 @@
+{
+  "codes": [
+    {
+      "code": "BLOOM10",
+      "type": "percentage",
+      "value": 10,
+      "minimumSubtotal": 150,
+      "label": "10% rabatu na zamówienie od 150 zł",
+      "active": true
+    },
+    {
+      "code": "JOY20",
+      "type": "fixed",
+      "value": 20,
+      "minimumSubtotal": 250,
+      "label": "20 zł rabatu na zamówienie od 250 zł",
+      "active": true
+    }
+  ]
+}

@@ -85,7 +85,7 @@ export const ProductDetails = () => {
           </button>
         </div>
         <div className="flex flex-col justify-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-rose-500">Bloom & Joy</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-rose-500">Flowers for u</p>
           <h1 className="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">{product.name}</h1>
           <div className="mt-4 flex items-center gap-2 text-amber-500">
             <Star size={17} fill={averageRating ? 'currentColor' : 'none'} />

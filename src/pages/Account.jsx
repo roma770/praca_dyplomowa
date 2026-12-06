@@ -112,7 +112,7 @@ export const Account = () => {
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
           {isRegistering ? <UserRoundPlus size={27} /> : <LogIn size={27} />}
         </div>
-        <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-rose-500">Konto Bloom & Joy</p>
+        <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-rose-500">Konto Flowers for u</p>
         <h1 className="mt-1 text-3xl font-bold text-gray-900">
           {isRegistering ? 'Utwórz konto' : 'Zaloguj się'}
         </h1>

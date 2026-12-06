@@ -1,156 +1,363 @@
 [
   {
-    "id": "b1",
-    "name": "Różowa delikatność",
+    "id": "bouquet-01",
+    "name": "Bukiet „Pudrowa róża”",
     "category": "bouquets",
-    "price": 179,
+    "price": 199,
     "stock": 8,
-    "image": "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80",
-    "description": "Klasyczny bukiet z różowych róż i piwonii, który pięknie podkreśli wyjątkową chwilę."
+    "image": "images/catalog/flowers-for-u/bouquet-01.jpg",
+    "description": "Różowe róże i delikatne dodatki w jasnym papierze. Subtelny prezent na urodziny lub podziękowanie."
   },
   {
-    "id": "b2",
-    "name": "Pastelowe tulipany",
-    "category": "bouquets",
-    "price": 129,
-    "stock": 12,
-    "image": "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=600&q=80",
-    "description": "Bukiet świeżych tulipanów w delikatnych, wiosennych kolorach."
-  },
-  {
-    "id": "b3",
-    "name": "Słoneczny bukiet",
-    "category": "bouquets",
-    "price": 169,
-    "stock": 7,
-    "image": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80",
-    "description": "Radosna kompozycja ze słoneczników i sezonowych dodatków."
-  },
-  {
-    "id": "b4",
-    "name": "Białe róże i eukaliptus",
-    "category": "bouquets",
-    "price": 219,
-    "stock": 6,
-    "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80",
-    "description": "Eleganckie białe róże z zielonym eukaliptusem, odpowiednie na ważną uroczystość."
-  },
-  {
-    "id": "b5",
-    "name": "Pudrowe piwonie",
-    "category": "bouquets",
-    "price": 249,
-    "stock": 4,
-    "image": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=80",
-    "description": "Pełna, romantyczna kompozycja w odcieniach pudrowego różu."
-  },
-  {
-    "id": "b6",
-    "name": "Bukiet sezonowy",
-    "category": "bouquets",
-    "price": 139,
-    "stock": 10,
-    "image": "https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=600&q=80",
-    "description": "Kolorowy bukiet z kwiatów dostępnych w danym sezonie."
-  },
-  {
-    "id": "b7",
-    "name": "Różowo-białe róże",
-    "category": "bouquets",
-    "price": 189,
-    "stock": 6,
-    "image": "https://images.unsplash.com/photo-1456415333674-42b11b9f5b7b?auto=format&fit=crop&w=600&q=80",
-    "description": "Romantyczny bukiet różowych i białych róż, który rozjaśni wyjątkowy dzień."
-  },
-  {
-    "id": "b8",
-    "name": "Kolorowe tulipany",
-    "category": "bouquets",
-    "price": 159,
-    "stock": 9,
-    "image": "https://images.unsplash.com/photo-1680360383476-9ada16f64abb?auto=format&fit=crop&w=600&q=80",
-    "description": "Wesoła mieszanka tulipanów w różowych, żółtych i fioletowych odcieniach."
-  },
-  {
-    "id": "b9",
-    "name": "Czerwone róże z bilecikiem",
+    "id": "bouquet-02",
+    "name": "Bukiet „Różowe wspomnienie”",
     "category": "bouquets",
     "price": 229,
-    "stock": 5,
-    "image": "https://images.unsplash.com/photo-1683844234556-bc37ff33efc1?auto=format&fit=crop&w=600&q=80",
-    "description": "Klasyczne czerwone róże w eleganckim papierze — prezent na ważne wyznanie."
+    "stock": 7,
+    "image": "images/catalog/flowers-for-u/bouquet-02.jpg",
+    "description": "Obfita kompozycja z różowych róż, przewiązana satynową wstążką — piękny gest na rocznicę."
   },
   {
-    "id": "b10",
-    "name": "Flower box „Pudrowy róż”",
+    "id": "bouquet-03",
+    "name": "Bukiet „Pastelowy ogród”",
+    "category": "bouquets",
+    "price": 269,
+    "stock": 5,
+    "image": "images/catalog/flowers-for-u/bouquet-03.jpg",
+    "description": "Pastelowe róże, hortensje i sezonowe kwiaty tworzą lekką, wielobarwną kompozycję."
+  },
+  {
+    "id": "bouquet-04",
+    "name": "Bukiet „Brzoskwiniowy blask”",
     "category": "bouquets",
     "price": 239,
+    "stock": 6,
+    "image": "images/catalog/flowers-for-u/bouquet-04.jpg",
+    "description": "Brzoskwiniowe róże z kremowymi akcentami w eleganckim różowym opakowaniu."
+  },
+  {
+    "id": "bouquet-05",
+    "name": "Róże z eukaliptusem „Soft Pink”",
+    "category": "bouquets",
+    "price": 249,
+    "stock": 6,
+    "image": "images/catalog/flowers-for-u/bouquet-05.jpg",
+    "description": "Różowe róże, kremowe pąki i gałązki eukaliptusa w nowoczesnym, pastelowym wydaniu."
+  },
+  {
+    "id": "bouquet-06",
+    "name": "Bukiet „Kolorowa miłość”",
+    "category": "bouquets",
+    "price": 269,
     "stock": 4,
-    "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80",
-    "description": "Kwiaty ułożone w ozdobnym pudełku, gotowe do wręczenia bez wazonu."
+    "image": "images/catalog/flowers-for-u/bouquet-06.jpg",
+    "description": "Czerwone, różowe i kremowe róże z ozdobnym bilecikiem — gotowy prezent na wyjątkową okazję."
+  },
+  {
+    "id": "bouquet-07",
+    "name": "Bukiet „Błękitne marzenie”",
+    "category": "bouquets",
+    "price": 289,
+    "stock": 4,
+    "image": "images/catalog/flowers-for-u/bouquet-07.jpg",
+    "description": "Błękitne hortensje przełamane pudrowymi różami i białymi kwiatami."
+  },
+  {
+    "id": "bouquet-08",
+    "name": "Bukiet „Kremowy poranek”",
+    "category": "bouquets",
+    "price": 219,
+    "stock": 7,
+    "image": "images/catalog/flowers-for-u/bouquet-08.jpg",
+    "description": "Jasne róże, delikatne goździki i świeża zieleń w spokojnej, romantycznej tonacji."
+  },
+  {
+    "id": "bouquet-09",
+    "name": "Bukiet „Różana chmurka”",
+    "category": "bouquets",
+    "price": 259,
+    "stock": 5,
+    "image": "images/catalog/flowers-for-u/bouquet-09.jpg",
+    "description": "Gęsta kompozycja z drobnych róż w odcieniach pudrowego różu, idealna na zaręczyny lub rocznicę."
+  },
+  {
+    "id": "bouquet-10",
+    "name": "Bukiet „Błękit i pudrowy róż”",
+    "category": "bouquets",
+    "price": 279,
+    "stock": 4,
+    "image": "images/catalog/flowers-for-u/bouquet-10.jpg",
+    "description": "Niebieskie hortensje, kremowe róże i delikatne różowe akcenty w świeżej kompozycji."
+  },
+  {
+    "id": "bouquet-11",
+    "name": "Bukiet „Poranna mgiełka”",
+    "category": "bouquets",
+    "price": 199,
+    "stock": 8,
+    "image": "images/catalog/flowers-for-u/bouquet-11.jpg",
+    "description": "Pastelowe róże i lekkie sezonowe kwiaty w miękkich różowo-błękitnych odcieniach."
+  },
+  {
+    "id": "bouquet-12",
+    "name": "Bukiet „Kremowa elegancja”",
+    "category": "bouquets",
+    "price": 229,
+    "stock": 7,
+    "image": "images/catalog/flowers-for-u/bouquet-12.jpg",
+    "description": "Kremowe róże i białe kwiaty ułożone w klasyczną, jasną kompozycję."
+  },
+  {
+    "id": "bouquet-13",
+    "name": "Bukiet „Letni pastel”",
+    "category": "bouquets",
+    "price": 269,
+    "stock": 5,
+    "image": "images/catalog/flowers-for-u/bouquet-13.jpg",
+    "description": "Różowe róże, hortensje i błękitne akcenty przypominają kwitnący letni ogród."
+  },
+  {
+    "id": "bouquet-14",
+    "name": "Bukiet „Kolorowy zachwyt”",
+    "category": "bouquets",
+    "price": 279,
+    "stock": 4,
+    "image": "images/catalog/flowers-for-u/bouquet-14.jpg",
+    "description": "Energetyczne róże w różu i żółci z fioletowymi kwiatami dla miłośniczki mocnych kolorów."
+  },
+  {
+    "id": "bouquet-15",
+    "name": "Bukiet „Różany klasyk”",
+    "category": "bouquets",
+    "price": 239,
+    "stock": 6,
+    "image": "images/catalog/flowers-for-u/bouquet-15.jpg",
+    "description": "Pełny bukiet róż w ciepłych różowych i kremowych odcieniach, starannie owinięty jasnym papierem."
+  },
+  {
+    "id": "bouquet-16",
+    "name": "Bukiet „Świt w ogrodzie”",
+    "category": "bouquets",
+    "price": 219,
+    "stock": 7,
+    "image": "images/catalog/flowers-for-u/bouquet-16.jpg",
+    "description": "Jasne róże, kremowe kwiaty i subtelne żółte akcenty — pogodny prezent bez szczególnej okazji."
+  },
+  {
+    "id": "bouquet-17",
+    "name": "Bukiet „Różana obfitość”",
+    "category": "bouquets",
+    "price": 299,
+    "stock": 3,
+    "image": "images/catalog/flowers-for-u/bouquet-17.jpg",
+    "description": "Duży bukiet z licznych róż w pudrowych tonach, odpowiedni na jubileusz lub ważną rocznicę."
+  },
+  {
+    "id": "bouquet-18",
+    "name": "Bukiet „Błękitny akcent”",
+    "category": "bouquets",
+    "price": 329,
+    "stock": 3,
+    "image": "images/catalog/flowers-for-u/bouquet-18.jpg",
+    "description": "Czerwone róże zestawione z błękitnymi hortensjami i chłodnym, eleganckim opakowaniem."
+  },
+  {
+    "id": "bouquet-19",
+    "name": "Bukiet „Burgundowy wieczór”",
+    "category": "bouquets",
+    "price": 289,
+    "stock": 4,
+    "image": "images/catalog/flowers-for-u/bouquet-19.jpg",
+    "description": "Głębokie odcienie bordo i różu tworzą wyrazistą kompozycję na wieczorne przyjęcie."
+  },
+  {
+    "id": "bouquet-20",
+    "name": "Bukiet „Pastelowa fala”",
+    "category": "bouquets",
+    "price": 259,
+    "stock": 5,
+    "image": "images/catalog/flowers-for-u/bouquet-20.jpg",
+    "description": "Błękitne hortensje, różowe róże i drobne białe kwiaty w romantycznym zestawieniu."
   },
   {
     "id": "m1",
-    "name": "Bukiet z kabanosami i serem",
+    "name": "Bukiet „Pikantny apetyt”",
     "category": "mens",
     "price": 239,
     "stock": 5,
-    "image": "images/catalog/meat-bouquet-classic.jpg",
-    "description": "Wyrazisty bukiet z dojrzewającą kiełbasą, serem, pomidorkami i świeżymi ziołami."
+    "image": "images/catalog/for-him/mens-bouquet-01.jpg",
+    "description": "Wędliny, serowe dodatki i suszone owoce w różowym papierze — wyrazisty prezent dla smakosza."
   },
   {
     "id": "m2",
-    "name": "Rustykalny bukiet mięsny",
+    "name": "Bukiet „Rustykalny smak”",
     "category": "mens",
-    "price": 259,
+    "price": 279,
     "stock": 4,
-    "image": "images/catalog/meat-bouquet-kraft.jpg",
-    "description": "Kraftowa oprawa, kabanosy, paluszki serowe i pomidorki koktajlowe — prezent z charakterem."
+    "image": "images/catalog/for-him/mens-bouquet-02.jpg",
+    "description": "Salami, kiełbasy, ser i orzechy w naturalnym opakowaniu kraft."
   },
   {
     "id": "m3",
-    "name": "Bukiet degustacyjny „Grillmaster”",
+    "name": "Bukiet „Granatowy smakosz”",
     "category": "mens",
-    "price": 289,
-    "stock": 6,
-    "image": "images/catalog/meat-bouquet-classic.jpg",
-    "description": "Syta kompozycja z kilku rodzajów kiełbasy, sera i pikantnych dodatków."
+    "price": 299,
+    "stock": 5,
+    "image": "images/catalog/for-him/mens-bouquet-03.jpg",
+    "description": "Kilka rodzajów wędlin i serów w eleganckim granatowym papierze z białą wstążką."
   },
   {
     "id": "m4",
-    "name": "Bukiet serowo-mięsny premium",
+    "name": "Bukiet „Wiejska uczta”",
     "category": "mens",
-    "price": 319,
-    "stock": 3,
-    "image": "images/catalog/meat-bouquet-kraft.jpg",
-    "description": "Bogatsza wersja z dojrzewającymi wędlinami, kilkoma serami i dekoracyjnymi ziołami."
+    "price": 329,
+    "stock": 4,
+    "image": "images/catalog/for-him/mens-bouquet-04.jpg",
+    "description": "Obfita kompozycja z wędlinami, serami i chrupiącymi dodatkami, przewiązana czerwoną kokardą."
   },
   {
     "id": "m5",
-    "name": "Bukiet „Pikantny smak”",
+    "name": "Bukiet „Czerwony charakter”",
     "category": "mens",
     "price": 249,
-    "stock": 4,
-    "image": "images/catalog/meat-bouquet-classic.jpg",
-    "description": "Kabanosy, pikantne salami, ser i kolorowe dodatki dla miłośnika wyrazistych smaków."
+    "stock": 6,
+    "image": "images/catalog/for-him/mens-bouquet-05.jpg",
+    "description": "Kabanosy, sery i słone przekąski w intensywnie czerwonym opakowaniu."
   },
   {
     "id": "m6",
-    "name": "Duży bukiet dla smakosza",
+    "name": "Bukiet „Serowy klasyk”",
     "category": "mens",
-    "price": 349,
-    "stock": 2,
-    "image": "images/catalog/meat-bouquet-kraft.jpg",
-    "description": "Okazały bukiet na jubileusz lub ważne urodziny, złożony z wędlin, serów i chrupiących dodatków."
+    "price": 259,
+    "stock": 5,
+    "image": "images/catalog/for-him/mens-bouquet-06.jpg",
+    "description": "Sery, kabanosy i dodatki do przekąszenia w ciemnym papierze z niebieską wstążką."
   },
   {
     "id": "m7",
-    "name": "Mini bukiet z przysmakami",
+    "name": "Bukiet „Wieczór kibica”",
     "category": "mens",
-    "price": 169,
+    "price": 329,
+    "stock": 3,
+    "image": "images/catalog/for-him/mens-bouquet-07.jpg",
+    "description": "Duży zestaw słonych przekąsek, wędlin i serów na wspólny mecz lub filmowy wieczór."
+  },
+  {
+    "id": "m8",
+    "name": "Bukiet „Na piknik”",
+    "category": "mens",
+    "price": 229,
+    "stock": 6,
+    "image": "images/catalog/for-him/mens-bouquet-08.jpg",
+    "description": "Kabanosy, kiełbasy i wytrawne dodatki w zielonym papierze — gotowy pomysł na piknik."
+  },
+  {
+    "id": "m9",
+    "name": "Piknikowa deska smaków",
+    "category": "mens",
+    "price": 289,
+    "stock": 4,
+    "image": "images/catalog/for-him/mens-bouquet-09.jpg",
+    "description": "Okrągły zestaw z wędlinami, serami i dodatkami do wspólnego podjadania."
+  },
+  {
+    "id": "m10",
+    "name": "Bukiet „Granatowa wstążka”",
+    "category": "mens",
+    "price": 279,
+    "stock": 5,
+    "image": "images/catalog/for-him/mens-bouquet-10.jpg",
+    "description": "Kolorowa kompozycja z kabanosów, serów i słonych przekąsek, wykończona granatową kokardą."
+  },
+  {
+    "id": "m11",
+    "name": "Bukiet „Kabanosy w kraftowym papierze”",
+    "category": "mens",
+    "price": 239,
     "stock": 7,
-    "image": "images/catalog/meat-bouquet-classic.jpg",
-    "description": "Mniejsza, apetyczna wersja bukietu — miły prezent na każdą okazję."
+    "image": "images/catalog/for-him/mens-bouquet-11.jpg",
+    "description": "Kabanosy i wędliny ułożone w wysoką, rustykalną kompozycję z naturalnymi dodatkami."
+  },
+  {
+    "id": "m12",
+    "name": "Bukiet „Mięsna kompozycja”",
+    "category": "mens",
+    "price": 289,
+    "stock": 5,
+    "image": "images/catalog/for-him/mens-bouquet-12.jpg",
+    "description": "Różne rodzaje salami i kabanosów z serowymi akcentami w czarnym opakowaniu."
+  },
+  {
+    "id": "m13",
+    "name": "Bukiet „Słodko-słony duet”",
+    "category": "mens",
+    "price": 319,
+    "stock": 4,
+    "image": "images/catalog/for-him/mens-bouquet-13.jpg",
+    "description": "Wędliny i sery połączone z owocowymi oraz chrupiącymi dodatkami."
+  },
+  {
+    "id": "m14",
+    "name": "Bukiet „Smak prosto z grilla”",
+    "category": "mens",
+    "price": 269,
+    "stock": 6,
+    "image": "images/catalog/for-him/mens-bouquet-14.jpg",
+    "description": "Kiełbasy, ser i pikantne przekąski w niebieskim papierze — prezent dla miłośnika grillowania."
+  },
+  {
+    "id": "m15",
+    "name": "Bukiet „Na toast”",
+    "category": "mens",
+    "price": 349,
+    "stock": 3,
+    "image": "images/catalog/for-him/mens-bouquet-15.jpg",
+    "description": "Bogata kompozycja z butelką napoju, wędlinami i słonymi dodatkami na wspólne świętowanie."
+  },
+  {
+    "id": "m16",
+    "name": "Bukiet „Chrupiąca biesiada”",
+    "category": "mens",
+    "price": 369,
+    "stock": 3,
+    "image": "images/catalog/for-him/mens-bouquet-16.jpg",
+    "description": "Pieczywo, kabanosy, sery i przekąski w dużym, ciemnym opakowaniu."
+  },
+  {
+    "id": "m17",
+    "name": "Bukiet „Domowy smak”",
+    "category": "mens",
+    "price": 239,
+    "stock": 6,
+    "image": "images/catalog/for-him/mens-bouquet-17.jpg",
+    "description": "Mniejsza kompozycja z wędlin, serów i wytrawnych dodatków w jasnym papierze."
+  },
+  {
+    "id": "m18",
+    "name": "Bukiet „Czerwona wstążka”",
+    "category": "mens",
+    "price": 299,
+    "stock": 4,
+    "image": "images/catalog/for-him/mens-bouquet-18.jpg",
+    "description": "Starannie ułożone mięsa, sery i słone przysmaki w kraftowej oprawie z czerwoną kokardą."
+  },
+  {
+    "id": "m19",
+    "name": "Bukiet „Wielka uczta”",
+    "category": "mens",
+    "price": 399,
+    "stock": 2,
+    "image": "images/catalog/for-him/mens-bouquet-19.jpg",
+    "description": "Duży zestaw wędlin, serów, owoców i chrupiących dodatków na jubileusz lub przyjęcie."
+  },
+  {
+    "id": "m20",
+    "name": "Bukiet „Mięsno-serowy premium”",
+    "category": "mens",
+    "price": 379,
+    "stock": 3,
+    "image": "images/catalog/for-him/mens-bouquet-20.jpg",
+    "description": "Okazała, różnorodna kompozycja z salami, kiełbasami, serami i pomidorkami koktajlowymi."
   },
   {
     "id": "ball1",
@@ -194,7 +401,7 @@
     "category": "balloons",
     "price": 59,
     "stock": 10,
-    "image": "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=600&q=80",
+    "image": "https://images.unsplash.com/photo-1646558583508-581602a838c3?auto=format&fit=crop&w=700&q=80",
     "description": "Duże czerwone serce z helem — drobny, romantyczny dodatek do kwiatów."
   },
   {
@@ -203,61 +410,97 @@
     "category": "balloons",
     "price": 179,
     "stock": 5,
-    "image": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
+    "image": "https://images.unsplash.com/photo-1741969494307-55394e3e4071?auto=format&fit=crop&w=700&q=80",
     "description": "Efektowny bukiet balonów w złotych i kremowych odcieniach na urodziny lub rocznicę."
   },
   {
-    "id": "s1",
-    "name": "Świeca sojowa o zapachu lawendy",
+    "id": "gift-balloons-01",
+    "name": "Balonowy bukiet „Kolorowe serca”",
     "category": "souvenirs",
-    "price": 49,
-    "stock": 14,
-    "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80",
-    "description": "Ręcznie wykonana świeca z wosku sojowego, która wypełni wnętrze spokojnym zapachem lawendy."
+    "price": 89,
+    "stock": 12,
+    "image": "images/catalog/gifts/gift-01.jpg",
+    "description": "Kolorowy zestaw balonów w kształcie serc — radosny dodatek do kwiatów na urodziny lub rocznicę."
+  },
+  {
+    "id": "gift-balloons-02",
+    "name": "Balony „Czerwone wyznanie”",
+    "category": "souvenirs",
+    "price": 79,
+    "stock": 10,
+    "image": "images/catalog/gifts/gift-05.jpg",
+    "description": "Błyszczące czerwone serca z romantycznymi napisami — gotowa niespodzianka na walentynki lub rocznicę."
+  },
+  {
+    "id": "gift-balloons-03",
+    "name": "Różowy bukiet balonów „Serduszka”",
+    "category": "souvenirs",
+    "price": 89,
+    "stock": 9,
+    "image": "images/catalog/gifts/gift-06.jpg",
+    "description": "Lekki bukiet różowych balonów w kształcie serc — słodki prezent dla bliskiej osoby."
+  },
+  {
+    "id": "gift-balloons-04",
+    "name": "Balon urodzinowy „Happy Birthday”",
+    "category": "souvenirs",
+    "price": 39,
+    "stock": 15,
+    "image": "images/catalog/gifts/gift-07.jpg",
+    "description": "Kolorowy balon foliowy z napisem „Happy Birthday”, który od razu tworzy świąteczny nastrój."
+  },
+  {
+    "id": "s1",
+    "name": "Pluszowy miś „Niebieska kokarda”",
+    "category": "souvenirs",
+    "price": 129,
+    "stock": 8,
+    "image": "images/catalog/gifts/gift-02.jpg",
+    "description": "Miękki szary miś z ozdobną kokardą — uroczy dodatek do bukietu na urodziny, rocznicę lub bez okazji."
   },
   {
     "id": "s2",
-    "name": "Pudełko pralin",
+    "name": "Pluszowy miś „Mała niespodzianka”",
     "category": "souvenirs",
-    "price": 39,
-    "stock": 16,
-    "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
-    "description": "Mały słodki upominek, który dobrze uzupełni bukiet kwiatów."
+    "price": 99,
+    "stock": 10,
+    "image": "images/catalog/gifts/gift-03.jpg",
+    "description": "Brązowy pluszak z małym serduszkiem w łapkach — ciepły prezent, który można dołączyć do kwiatów."
   },
   {
     "id": "s3",
-    "name": "Pudełko prezentowe z herbatą",
+    "name": "Duży miś „Przytulanka”",
     "category": "souvenirs",
-    "price": 69,
-    "stock": 10,
-    "image": "https://images.unsplash.com/photo-1513204899-1e0d6b90b46?auto=format&fit=crop&w=600&q=80",
-    "description": "Aromatyczna herbata i drobne słodkości w pudełku gotowym do wręczenia."
+    "price": 159,
+    "stock": 6,
+    "image": "images/catalog/gifts/gift-04.jpg",
+    "description": "Duży, jasnoszary miś z miękkiego pluszu — efektowny upominek dla ukochanej osoby."
   },
   {
     "id": "s4",
-    "name": "Zestaw prezentowy „Chwila relaksu”",
+    "name": "Kosz owoców „Słoneczny dzień”",
     "category": "souvenirs",
-    "price": 89,
-    "stock": 7,
-    "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80",
-    "description": "Niewielki zestaw upominkowy z dodatkami do spokojnego wieczoru."
+    "price": 179,
+    "stock": 5,
+    "image": "images/catalog/gifts/gift-08.jpg",
+    "description": "Ozdobny kosz z sezonowymi owocami i dekoracyjną kokardą — świeży, kolorowy prezent na każdą okazję."
   },
   {
     "id": "s5",
-    "name": "Pudełko „Słodka chwila”",
+    "name": "Kosz owoców „Naturalny wybór”",
     "category": "souvenirs",
-    "price": 59,
-    "stock": 9,
-    "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
-    "description": "Czekoladki i małe słodkości w ozdobnym pudełku, które uzupełnią bukiet."
+    "price": 149,
+    "stock": 7,
+    "image": "images/catalog/gifts/gift-09.jpg",
+    "description": "Kompozycja z dojrzałych owoców w wiklinowym koszu — smaczny upominek dla rodziny lub przyjaciół."
   },
   {
     "id": "s6",
-    "name": "Kartka z życzeniami",
+    "name": "Słodki bukiet „Chwila radości”",
     "category": "souvenirs",
-    "price": 19,
-    "stock": 20,
-    "image": "https://images.unsplash.com/photo-1513204899-1e0d6b90b46?auto=format&fit=crop&w=600&q=80",
-    "description": "Elegancka kartka na osobiste życzenia, dołączana do kwiatów lub prezentu."
+    "price": 89,
+    "stock": 9,
+    "image": "images/catalog/gifts/gift-10.jpg",
+    "description": "Kolorowy bukiet ulubionych słodyczy w ozdobnym papierze — oryginalna alternatywa dla klasycznego prezentu."
   }
 ]

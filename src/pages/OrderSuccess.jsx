@@ -70,6 +70,7 @@ export const OrderSuccess = () => {
           )}
         </section>
 
+        {totals.discount > 0 && <div className="flex justify-between border-t border-gray-100 pt-4 text-sm font-semibold text-emerald-700"><span>Rabat ({totals.promoCode})</span><span>−{totals.discount} zł</span></div>}
         <div className="flex justify-between text-xl font-bold border-t border-gray-100 pt-4">
           <span>Łącznie do zapłaty</span>
           <span className="text-rose-600">{totals.total} zł</span>

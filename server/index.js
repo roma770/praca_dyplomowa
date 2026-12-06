@@ -1,6 +1,6 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -37,6 +37,7 @@ const products = readJson('src/data/products.json');
 const events = readJson('src/data/events.json');
 const deliveryData = readJson('src/data/delivery.json');
 const builderData = readJson('src/data/builderData.json');
+const promotionsData = readJson('src/data/promotions.json');
 const allowedOrigins = new Set(
   (process.env.BLOOM_CORS_ORIGINS || 'http://localhost:5173')
     .split(',')
@@ -49,6 +50,8 @@ const databasePath = resolve(
   process.env.BLOOM_DATABASE_PATH || 'data/bloom-joy.sqlite'
 );
 mkdirSync(dirname(databasePath), { recursive: true });
+const uploadedImagesPath = resolve(projectRoot, process.env.BLOOM_UPLOADS_DIR || 'data/uploads');
+mkdirSync(uploadedImagesPath, { recursive: true });
 
 const database = new DatabaseSync(databasePath);
 database.exec(`
@@ -106,8 +109,15 @@ database.exec(`
     created_at TEXT NOT NULL,
     is_read INTEGER NOT NULL DEFAULT 0
   );
+  CREATE TABLE IF NOT EXISTS user_favorites (
+    user_id TEXT NOT NULL,
+    product_id TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, product_id)
+  );
   CREATE INDEX IF NOT EXISTS idx_reviews_product_created ON product_reviews(product_id, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages(created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_favorites_user_created ON user_favorites(user_id, created_at);
 `);
 
 const tableColumns = (tableName) =>
@@ -161,20 +171,6 @@ const startingPrices = new Map([
   ['ball1', [650, 119]],
   ['s1', [350, 49]],
 ]);
-const originalMensProducts = new Map([
-  ['m1', {
-    name: 'Męski bukiet z przysmakami',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
-  }],
-  ['m2', {
-    name: 'Box dla miłośnika grillowania',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
-  }],
-  ['m3', {
-    name: 'Słony zestaw prezentowy',
-    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80',
-  }],
-]);
 const originalCatalogProducts = new Map([
   ['b7', {
     name: 'Pastelowa eustoma',
@@ -208,21 +204,6 @@ for (const product of products) {
       startingPrice[0]
     );
   }
-  const originalProduct = originalMensProducts.get(product.id);
-  if (originalProduct && product.category === 'mens') {
-    database.prepare(
-      `UPDATE products SET name = ?, image = ?, description = ?, updated_at = ?
-       WHERE id = ? AND name = ? AND image = ?`
-    ).run(
-      product.name,
-      product.image,
-      product.description,
-      seedTimestamp,
-      product.id,
-      originalProduct.name,
-      originalProduct.image
-    );
-  }
   const originalCatalogProduct = originalCatalogProducts.get(product.id);
   if (originalCatalogProduct && product.category === 'bouquets') {
     database.prepare(
@@ -238,6 +219,124 @@ for (const product of products) {
       originalCatalogProduct.image
     );
   }
+}
+
+const previousMensImages = new Map([
+  ['m1', ['images/catalog/meat-bouquet-classic.jpg', 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80']],
+  ['m2', ['images/catalog/meat-bouquet-kraft.jpg', 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80']],
+  ['m3', ['images/catalog/meat-bouquet-classic.jpg', 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1773754109448-13d2af138059?auto=format&fit=crop&w=700&q=80']],
+  ['m4', ['images/catalog/meat-bouquet-kraft.jpg', 'https://images.unsplash.com/photo-1765953502963-c7759144cb1b?auto=format&fit=crop&w=700&q=80']],
+  ['m5', ['images/catalog/meat-bouquet-classic.jpg', 'https://images.unsplash.com/photo-1774689338470-e4ae7d63670d?auto=format&fit=crop&w=700&q=80']],
+  ['m6', ['images/catalog/meat-bouquet-kraft.jpg', 'https://images.unsplash.com/photo-1781714534370-e5b6ba355f55?auto=format&fit=crop&w=700&q=80']],
+  ['m7', ['images/catalog/meat-bouquet-classic.jpg', 'https://images.unsplash.com/photo-1637179440419-6d3f8e7f373f?auto=format&fit=crop&w=700&q=80']],
+]);
+const updatePreviousMensProduct = database.prepare(
+  `UPDATE products
+   SET name = ?, price = ?, stock = ?, image = ?, description = ?, is_active = 1, updated_at = ?
+   WHERE id = ? AND category = 'mens' AND image = ?`
+);
+for (const [productId, oldImages] of previousMensImages) {
+  const product = products.find((entry) => entry.id === productId);
+  if (!product) continue;
+  for (const oldImage of oldImages) {
+    const result = updatePreviousMensProduct.run(
+      product.name,
+      product.price,
+      product.stock,
+      product.image,
+      product.description,
+      seedTimestamp,
+      product.id,
+      oldImage
+    );
+    if (result.changes > 0) break;
+  }
+}
+
+const currentBouquetIds = new Set(products
+  .filter((product) => product.category === 'bouquets')
+  .map((product) => product.id));
+const obsoleteBouquetIds = database.prepare(
+  "SELECT id FROM products WHERE category = 'bouquets'"
+).all().map((row) => row.id).filter((productId) => !currentBouquetIds.has(productId));
+if (obsoleteBouquetIds.length > 0) {
+  database.prepare(
+    `UPDATE products SET is_active = 0, updated_at = ? WHERE id IN (${obsoleteBouquetIds.map(() => '?').join(', ')})`
+  ).run(seedTimestamp, ...obsoleteBouquetIds);
+}
+const currentMensIds = new Set(products
+  .filter((product) => product.category === 'mens')
+  .map((product) => product.id));
+const obsoleteMensIds = database.prepare(
+  "SELECT id FROM products WHERE category = 'mens'"
+).all().map((row) => row.id).filter((productId) => !currentMensIds.has(productId));
+if (obsoleteMensIds.length > 0) {
+  database.prepare(
+    `UPDATE products SET is_active = 0, updated_at = ? WHERE id IN (${obsoleteMensIds.map(() => '?').join(', ')})`
+  ).run(seedTimestamp, ...obsoleteMensIds);
+}
+
+const previousSouvenirImages = new Map([
+  ['s1', ['https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80']],
+  ['s2', ['https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80']],
+  ['s3', ['https://images.unsplash.com/photo-1513204899-1e0d6b90b46?auto=format&fit=crop&w=600&q=80']],
+  ['s4', ['https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80']],
+  ['s5', [
+    'https://images.unsplash.com/photo-1773516035245-26f07b76c114?auto=format&fit=crop&w=700&q=80',
+    'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80',
+  ]],
+  ['s6', [
+    'https://images.unsplash.com/photo-1706515688474-58cbaa5d9aa4?auto=format&fit=crop&w=700&q=80',
+    'https://images.unsplash.com/photo-1513204899-1e0d6b90b46?auto=format&fit=crop&w=600&q=80',
+  ]],
+]);
+const updatePreviousSouvenir = database.prepare(
+  `UPDATE products
+   SET name = ?, price = ?, stock = ?, image = ?, description = ?, is_active = 1, updated_at = ?
+   WHERE id = ? AND category = 'souvenirs' AND image = ?`
+);
+for (const [productId, oldImages] of previousSouvenirImages) {
+  const product = products.find((entry) => entry.id === productId);
+  if (!product) continue;
+  for (const oldImage of oldImages) {
+    const result = updatePreviousSouvenir.run(
+      product.name,
+      product.price,
+      product.stock,
+      product.image,
+      product.description,
+      seedTimestamp,
+      product.id,
+      oldImage
+    );
+    if (result.changes > 0) break;
+  }
+}
+
+const currentSouvenirIds = new Set(products
+  .filter((product) => product.category === 'souvenirs')
+  .map((product) => product.id));
+const obsoleteSouvenirIds = database.prepare(
+  "SELECT id FROM products WHERE category = 'souvenirs'"
+).all().map((row) => row.id).filter((productId) => !currentSouvenirIds.has(productId));
+if (obsoleteSouvenirIds.length > 0) {
+  database.prepare(
+    `UPDATE products SET is_active = 0, updated_at = ? WHERE id IN (${obsoleteSouvenirIds.map(() => '?').join(', ')})`
+  ).run(seedTimestamp, ...obsoleteSouvenirIds);
+}
+
+const previousCatalogImages = new Map([
+  ['ball5', 'https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=600&q=80'],
+  ['ball6', 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80'],
+  ['s5', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80'],
+  ['s6', 'https://images.unsplash.com/photo-1513204899-1e0d6b90b46?auto=format&fit=crop&w=600&q=80'],
+]);
+const updateLegacyImage = database.prepare(
+  'UPDATE products SET image = ?, updated_at = ? WHERE id = ? AND image = ?'
+);
+for (const [productId, oldImage] of previousCatalogImages) {
+  const product = products.find((entry) => entry.id === productId);
+  if (product) updateLegacyImage.run(product.image, seedTimestamp, productId, oldImage);
 }
 
 const passwordRecord = (password) => {
@@ -298,7 +397,7 @@ const applyCors = (request, response) => {
   if (!allowedOrigins.has(origin)) return false;
 
   response.setHeader('Access-Control-Allow-Origin', origin);
-  response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+  response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, OPTIONS');
   response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   response.setHeader('Access-Control-Max-Age', '600');
   return true;
@@ -463,6 +562,57 @@ const validateText = (value, label, maxLength = 240, required = true) => {
   return clean;
 };
 
+const quotePromotion = (rawCode, subtotal) => {
+  const code = validateText(rawCode ?? '', 'Promo code', 40, false).toUpperCase();
+  if (!code) return { code: '', label: '', discount: 0 };
+  const promotion = promotionsData.codes.find((entry) => entry.active && entry.code === code);
+  if (!promotion) {
+    throw Object.assign(new Error('This promo code is invalid.'), { statusCode: 400 });
+  }
+  if (subtotal < promotion.minimumSubtotal) {
+    throw Object.assign(
+      new Error(`This code applies to orders from ${promotion.minimumSubtotal} zł.`),
+      { statusCode: 400 }
+    );
+  }
+  const amount = promotion.type === 'percentage'
+    ? Math.round(subtotal * promotion.value / 100)
+    : promotion.value;
+  return {
+    code,
+    label: promotion.label,
+    discount: Math.min(subtotal, amount),
+  };
+};
+
+const storeUploadedProductImage = (dataUrl) => {
+  const match = typeof dataUrl === 'string'
+    ? dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/)
+    : null;
+  if (!match || match[2].length > 850000) {
+    throw Object.assign(new Error('Choose a JPG, PNG, or WebP image smaller than 600 KB after compression.'), { statusCode: 400 });
+  }
+
+  const [, format, base64] = match;
+  const contents = Buffer.from(base64, 'base64');
+  if (!contents.length || contents.length > 600 * 1024) {
+    throw Object.assign(new Error('Image must be smaller than 600 KB after compression.'), { statusCode: 413 });
+  }
+  const signatureIsValid = format === 'jpeg'
+    ? contents[0] === 0xff && contents[1] === 0xd8 && contents[2] === 0xff
+    : format === 'png'
+      ? contents.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+      : contents.toString('ascii', 0, 4) === 'RIFF' && contents.toString('ascii', 8, 12) === 'WEBP';
+  if (!signatureIsValid) {
+    throw Object.assign(new Error('The image file could not be verified.'), { statusCode: 400 });
+  }
+
+  const extension = format === 'jpeg' ? 'jpg' : format;
+  const filename = `${randomBytes(16).toString('hex')}.${extension}`;
+  writeFileSync(resolve(uploadedImagesPath, filename), contents, { flag: 'wx' });
+  return `/api/uploads/${filename}`;
+};
+
 const productCategories = new Set(['bouquets', 'mens', 'balloons', 'souvenirs']);
 
 const normalizeProduct = (payload) => {
@@ -489,7 +639,8 @@ const normalizeProduct = (payload) => {
   const image = validateText(payload.image, 'Image URL', 1000);
   const isProjectImage = /^\/?images\/[A-Za-z0-9._/-]+$/.test(image) &&
     !image.split('/').some((part) => part === '.' || part === '..');
-  if (!isProjectImage) {
+  const isUploadedImage = /^\/api\/uploads\/[a-f0-9]{32}\.(jpg|png|webp)$/.test(image);
+  if (!isProjectImage && !isUploadedImage) {
     let imageUrl;
     try {
       imageUrl = new URL(image);
@@ -497,7 +648,7 @@ const normalizeProduct = (payload) => {
       throw Object.assign(new Error('Enter a valid image URL.'), { statusCode: 400 });
     }
     if (!['http:', 'https:'].includes(imageUrl.protocol)) {
-      throw Object.assign(new Error('Image URL must use http://, https://, or the project images folder.'), { statusCode: 400 });
+      throw Object.assign(new Error('Image must be a URL, a project image, or an uploaded product image.'), { statusCode: 400 });
     }
   }
 
@@ -571,15 +722,19 @@ const createOrder = (payload, userId = null) => {
 
   const subtotal =
     items.reduce((sum, item) => sum + item.price * item.quantity, 0) + (event?.price || 0);
+  const promotion = quotePromotion(payload.promoCode, subtotal);
   const isFreeDelivery = subtotal >= deliveryData.freeDeliveryFrom;
   const deliveryPrice = isFreeDelivery ? 0 : zone.price;
   const totals = {
     itemsTotal: items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     eventTotal: event?.price || 0,
     subtotal,
+    discount: promotion.discount,
+    promoCode: promotion.code,
+    promoLabel: promotion.label,
     deliveryPrice,
     isFreeDelivery,
-    total: subtotal + deliveryPrice,
+    total: subtotal - promotion.discount + deliveryPrice,
   };
 
   const delivery = {
@@ -712,6 +867,29 @@ const server = createServer(async (request, response) => {
   const path = url.pathname;
 
   try {
+    const uploadedImageRoute = path.match(/^\/api\/uploads\/([a-f0-9]{32}\.(jpg|png|webp))$/);
+    if (request.method === 'GET' && uploadedImageRoute) {
+      let contents;
+      try {
+        contents = readFileSync(resolve(uploadedImagesPath, uploadedImageRoute[1]));
+      } catch (error) {
+        if (error.code === 'ENOENT') {
+          sendJson(response, 404, { error: 'Image not found.' });
+          return;
+        }
+        throw error;
+      }
+      const contentTypes = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+      response.writeHead(200, {
+        'Content-Type': contentTypes[uploadedImageRoute[2]],
+        'Content-Length': contents.length,
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+      });
+      response.end(contents);
+      return;
+    }
+
     if (request.method === 'GET' && path === '/api/health') {
       sendJson(response, 200, { ok: true });
       return;
@@ -863,6 +1041,54 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    if (path === '/api/account/favorites' && ['GET', 'PUT'].includes(request.method)) {
+      const session = sessionFromRequest(request);
+      if (!session) {
+        sendJson(response, 401, { error: 'Sign in to sync your favorites.' });
+        return;
+      }
+
+      if (request.method === 'GET') {
+        const productIds = database.prepare(
+          `SELECT favorites.product_id
+           FROM user_favorites AS favorites
+           INNER JOIN products ON products.id = favorites.product_id
+           WHERE favorites.user_id = ? AND products.is_active = 1
+           ORDER BY favorites.created_at`
+        ).all(session.user.id).map((row) => row.product_id);
+        sendJson(response, 200, { productIds });
+        return;
+      }
+
+      const payload = await readRequestJson(request);
+      if (!Array.isArray(payload.productIds) || payload.productIds.length > 200 || payload.productIds.some((id) => typeof id !== 'string' || id.length > 120)) {
+        throw Object.assign(new Error('Favorites list is invalid.'), { statusCode: 400 });
+      }
+      const productIds = [...new Set(payload.productIds)];
+      const findActiveProduct = database.prepare('SELECT id FROM products WHERE id = ? AND is_active = 1');
+      for (const productId of productIds) {
+        if (!findActiveProduct.get(productId)) {
+          throw Object.assign(new Error('One of the favorite products is unavailable.'), { statusCode: 400 });
+        }
+      }
+
+      database.exec('BEGIN IMMEDIATE');
+      try {
+        database.prepare('DELETE FROM user_favorites WHERE user_id = ?').run(session.user.id);
+        const saveFavorite = database.prepare(
+          'INSERT INTO user_favorites (user_id, product_id, created_at) VALUES (?, ?, ?)'
+        );
+        const createdAt = new Date().toISOString();
+        for (const productId of productIds) saveFavorite.run(session.user.id, productId, createdAt);
+        database.exec('COMMIT');
+      } catch (error) {
+        database.exec('ROLLBACK');
+        throw error;
+      }
+      sendJson(response, 200, { ok: true, productIds });
+      return;
+    }
+
     if (request.method === 'GET' && path === '/api/account/orders') {
       const session = sessionFromRequest(request);
       if (!session) {
@@ -905,6 +1131,13 @@ const server = createServer(async (request, response) => {
       }
       if (session.user.role !== 'admin') {
         sendJson(response, 403, { error: 'Administrator access is required.' });
+        return;
+      }
+
+      if (request.method === 'POST' && path === '/api/admin/uploads/product-image') {
+        const payload = await readRequestJson(request);
+        const image = storeUploadedProductImage(payload.dataUrl);
+        sendJson(response, 201, { image });
         return;
       }
 
@@ -1022,6 +1255,6 @@ const server = createServer(async (request, response) => {
 
 const port = Number(process.env.PORT || 3001);
 server.listen(port, '0.0.0.0', () => {
-  console.log(`Bloom & Joy API is running on http://localhost:${port}`);
+  console.log(`Flowers for u API is running on http://localhost:${port}`);
   console.log(`SQLite database: ${databasePath}`);
 });

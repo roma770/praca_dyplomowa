@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Eye, EyeOff, Image, Pencil, Plus, RefreshCw, Save, X } from 'lucide-react';
-import { createProduct, fetchAdminProducts, updateProduct } from '../lib/orderApi';
+import { createProduct, fetchAdminProducts, updateProduct, uploadProductImage } from '../lib/orderApi';
 import { resolveProductImage } from '../lib/productImage';
+import { prepareProductImage } from '../lib/imageUpload';
 
 const categories = [
   { value: 'bouquets', label: 'Bukiety' },
@@ -29,6 +30,7 @@ export const AdminProducts = ({ token }) => {
   const [editingId, setEditingId] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [savingProductId, setSavingProductId] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -52,6 +54,26 @@ export const AdminProducts = ({ token }) => {
   const updateField = (event) => {
     const { name, value, checked, type } = event.target;
     setForm((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }));
+  };
+
+  const handleImageUpload = async (event) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    setError('');
+    setSuccess('');
+    try {
+      const dataUrl = await prepareProductImage(file);
+      const image = await uploadProductImage(token, dataUrl);
+      setForm((current) => ({ ...current, image }));
+      setSuccess('Zdjęcie wgrano. Zapisz produkt, aby opublikować zmianę.');
+    } catch (uploadError) {
+      setError(uploadError.message);
+    } finally {
+      setUploadingImage(false);
+      input.value = '';
+    }
   };
 
   const startEditing = (product) => {
@@ -171,6 +193,13 @@ export const AdminProducts = ({ token }) => {
             Adres zdjęcia
             <input name="image" type="text" value={form.image} onChange={updateField} required maxLength={1000} className={`${inputClass} mt-1.5`} placeholder="https://… lub images/catalog/…" />
           </label>
+          <label className="text-sm font-medium text-gray-700">
+            Wgraj zdjęcie z urządzenia
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} disabled={uploadingImage || saving} className="mt-1.5 block w-full cursor-pointer rounded-xl border border-gray-200 bg-white text-sm file:mr-3 file:border-0 file:bg-rose-50 file:px-3 file:py-3 file:font-semibold file:text-rose-600 hover:file:bg-rose-100 disabled:opacity-60" />
+            <span className="mt-1 block text-xs font-normal text-gray-400">JPG, PNG lub WebP · oryginał do 12 MB</span>
+          </label>
+          {uploadingImage && <p role="status" className="flex items-center gap-2 text-sm text-gray-500 md:col-span-2"><RefreshCw size={15} className="animate-spin" /> Przygotowujemy i wgrywamy zdjęcie…</p>}
+          {form.image && <div className="flex items-center gap-3 md:col-span-2"><img src={resolveProductImage(form.image)} alt="Podgląd zdjęcia produktu" className="h-20 w-20 rounded-xl border border-gray-100 object-cover" /><span className="text-xs text-gray-500">Podgląd zdjęcia produktu</span></div>}
           <label className="text-sm font-medium text-gray-700 md:col-span-2">
             Opis
             <textarea name="description" value={form.description} onChange={updateField} maxLength={1000} rows={3} className={`${inputClass} mt-1.5 resize-y`} placeholder="Krótki opis widoczny w sklepie" />
@@ -181,9 +210,9 @@ export const AdminProducts = ({ token }) => {
           </label>
         </div>
 
-        <button type="submit" disabled={saving} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-rose-600 disabled:cursor-wait disabled:opacity-60">
-          {saving ? <RefreshCw size={17} className="animate-spin" /> : editingId ? <Save size={17} /> : <Plus size={18} />}
-          {saving ? 'Zapisywanie…' : editingId ? 'Zapisz zmiany' : 'Dodaj produkt'}
+        <button type="submit" disabled={saving || uploadingImage} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-rose-600 disabled:cursor-wait disabled:opacity-60">
+          {saving || uploadingImage ? <RefreshCw size={17} className="animate-spin" /> : editingId ? <Save size={17} /> : <Plus size={18} />}
+          {uploadingImage ? 'Wgrywanie zdjęcia…' : saving ? 'Zapisywanie…' : editingId ? 'Zapisz zmiany' : 'Dodaj produkt'}
         </button>
       </form>
 
