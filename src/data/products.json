@@ -360,60 +360,6 @@
     "description": "Okazała, różnorodna kompozycja z salami, kiełbasami, serami i pomidorkami koktajlowymi."
   },
   {
-    "id": "ball1",
-    "name": "Balony „Romantyczny zestaw”",
-    "category": "balloons",
-    "price": 119,
-    "stock": 9,
-    "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
-    "description": "Zestaw balonów w kształcie serc — gotowy pomysł na romantyczną niespodziankę."
-  },
-  {
-    "id": "ball2",
-    "name": "Bukiet balonów pastelowych",
-    "category": "balloons",
-    "price": 99,
-    "stock": 8,
-    "image": "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=600&q=80",
-    "description": "Pastelowe balony na urodziny, rocznicę lub małe świętowanie."
-  },
-  {
-    "id": "ball3",
-    "name": "Zestaw balonów urodzinowych",
-    "category": "balloons",
-    "price": 149,
-    "stock": 7,
-    "image": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
-    "description": "Kolorowa dekoracja z balonami na przyjęcie urodzinowe."
-  },
-  {
-    "id": "ball4",
-    "name": "Balonowy prezent „Witaj, maluszku”",
-    "category": "balloons",
-    "price": 169,
-    "stock": 5,
-    "image": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80",
-    "description": "Delikatny zestaw balonów na baby shower lub powitanie nowego członka rodziny."
-  },
-  {
-    "id": "ball5",
-    "name": "Balon foliowy „Czerwone serce”",
-    "category": "balloons",
-    "price": 59,
-    "stock": 10,
-    "image": "https://images.unsplash.com/photo-1646558583508-581602a838c3?auto=format&fit=crop&w=700&q=80",
-    "description": "Duże czerwone serce z helem — drobny, romantyczny dodatek do kwiatów."
-  },
-  {
-    "id": "ball6",
-    "name": "Bukiet balonów „Złoty wieczór”",
-    "category": "balloons",
-    "price": 179,
-    "stock": 5,
-    "image": "https://images.unsplash.com/photo-1741969494307-55394e3e4071?auto=format&fit=crop&w=700&q=80",
-    "description": "Efektowny bukiet balonów w złotych i kremowych odcieniach na urodziny lub rocznicę."
-  },
-  {
     "id": "gift-balloons-01",
     "name": "Balonowy bukiet „Kolorowe serca”",
     "category": "souvenirs",

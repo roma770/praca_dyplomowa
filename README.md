@@ -30,7 +30,7 @@ Zalogowany klient może zobaczyć historię zamówień na stronie konta. Zamówi
 
 ## Asortyment
 
-Początkowy katalog zawiera 56 produktów: po 20 bukietów dla niej i dla niego, 6 zestawów balonów oraz 10 upominków. Każdy produkt ma osobne zdjęcie. Zdjęcia bukietów przekazano w archiwach `damskie.zip` i `męskie.zip`, a nowe zdjęcia prezentów — w `prezenty.zip`. Kreator własnego bukietu udostępnia 13 rodzajów kwiatów i 11 wariantów opakowania.
+Początkowy katalog zawiera 50 produktów: po 20 bukietów dla niej i dla niego oraz 10 upominków ze zdjęciami z archiwum `prezenty.zip`. Każdy produkt ma osobne zdjęcie. Zdjęcia bukietów przekazano w archiwach `damskie.zip` i `męskie.zip`. Kreator własnego bukietu udostępnia 13 rodzajów kwiatów i 11 wariantów opakowania.
 
 Katalog obsługuje wyszukiwanie, filtrowanie po kategorii i maksymalnej cenie oraz sortowanie. Karta produktu zawiera opis, stan magazynowy i opinie klientów. Gość ma ulubione zapisane w przeglądarce; po zalogowaniu lista łączy się z ulubionymi konta i synchronizuje z bazą. Przy zamówieniu można wybrać termin dostawy i styl bileciku. Dostępne kody promocyjne to `BLOOM10` (10% od 150 zł) i `JOY20` (20 zł od 250 zł); serwer ponownie sprawdza kod i nalicza rabat.
 

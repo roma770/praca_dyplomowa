@@ -168,7 +168,6 @@ const seedTimestamp = new Date().toISOString();
 const startingPrices = new Map([
   ['b1', [1200, 179]],
   ['m1', [2100, 239]],
-  ['ball1', [650, 119]],
   ['s1', [350, 49]],
 ]);
 const originalCatalogProducts = new Map([
@@ -275,6 +274,17 @@ if (obsoleteMensIds.length > 0) {
     `UPDATE products SET is_active = 0, updated_at = ? WHERE id IN (${obsoleteMensIds.map(() => '?').join(', ')})`
   ).run(seedTimestamp, ...obsoleteMensIds);
 }
+const currentBalloonIds = new Set(products
+  .filter((product) => product.category === 'balloons')
+  .map((product) => product.id));
+const obsoleteBalloonIds = database.prepare(
+  "SELECT id FROM products WHERE category = 'balloons'"
+).all().map((row) => row.id).filter((productId) => !currentBalloonIds.has(productId));
+if (obsoleteBalloonIds.length > 0) {
+  database.prepare(
+    `UPDATE products SET is_active = 0, updated_at = ? WHERE id IN (${obsoleteBalloonIds.map(() => '?').join(', ')})`
+  ).run(seedTimestamp, ...obsoleteBalloonIds);
+}
 
 const previousSouvenirImages = new Map([
   ['s1', ['https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80']],
@@ -326,8 +336,6 @@ if (obsoleteSouvenirIds.length > 0) {
 }
 
 const previousCatalogImages = new Map([
-  ['ball5', 'https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=600&q=80'],
-  ['ball6', 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80'],
   ['s5', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80'],
   ['s6', 'https://images.unsplash.com/photo-1513204899-1e0d6b90b46?auto=format&fit=crop&w=600&q=80'],
 ]);
